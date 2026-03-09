@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf6ef;
+  --foreground: #2f2925;
+  --surface: #fffdf8;
+  --brand: #bb6239;
+  --brand-soft: #f2d5c8;
+  --line: #e7d8ca;
+  --font-body: "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-title: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  --font-mono: "Courier New", monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-title), serif;
+}
+
+.mesh-bg {
+  background:
+    radial-gradient(circle at 10% 10%, #f9e6dc 0, transparent 34%),
+    radial-gradient(circle at 85% 15%, #f4dbc8 0, transparent 38%),
+    radial-gradient(circle at 90% 80%, #f0d6bf 0, transparent 30%),
+    linear-gradient(165deg, #fdf9f2 0%, #f8efe4 100%);
+}
+
+.page-shell {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.page-content {
+  position: relative;
+  z-index: 10;
+}
+
+.card-rise {
+  animation: card-rise 600ms ease both;
+}
+
+.marquee {
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  width: max-content;
+  gap: 1.5rem;
+  animation: marquee-slide 26s linear infinite;
+}
+
+.marquee-group {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1.5rem;
+}
+
+@keyframes marquee-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 0.75rem));
+  }
+}
+
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-rise {
+    animation: none;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+}
